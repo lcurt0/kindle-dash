@@ -22,7 +22,7 @@ Principios que guiaron todas las decisiones:
 ## Cómo funciona
 
 ```
-GitHub Actions (cada 30 min, 06:00–23:30)        Kindle (y cuarto, 7:15–22:15)
+GitHub Actions (cada 30 min, 06:07–23:37)        Kindle (y cuarto, 7:15–22:15)
   RSS · Steam · Open-Meteo · GamerPower     →      despierta (reloj o botón)
   → HTML → PNG 1072×1448, 16 grises                → baja dash.png → dibuja
   → GitHub Pages (dash.png + scripts)              → ¿scripts nuevos? → duerme

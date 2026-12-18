@@ -65,16 +65,34 @@ def pick_screen(cfg: dict, n: dt.datetime) -> str:
     return cfg["default_screen"]
 
 
-def render_png(html_path: Path, png_path: Path, w: int, h: int) -> None:
-    raw = png_path.with_suffix(".raw.png")
+RENDER_ATTEMPTS = 3
+
+
+def _capture(html_path: Path, raw: Path, w: int, h: int) -> None:
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
-        # Todo es local (fuentes del sistema, sin recursos externos).
-        page.goto(html_path.resolve().as_uri(), wait_until="load")
-        page.evaluate("document.fonts.ready")
-        page.screenshot(path=str(raw), full_page=False)
-        browser.close()
+        try:
+            page = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
+            # Todo es local (fuentes del sistema, sin recursos externos).
+            page.goto(html_path.resolve().as_uri(), wait_until="load")
+            page.evaluate("document.fonts.ready")
+            page.screenshot(path=str(raw), full_page=False)
+        finally:
+            browser.close()
+
+
+def render_png(html_path: Path, png_path: Path, w: int, h: int) -> None:
+    raw = png_path.with_suffix(".raw.png")
+    # Chromium a veces falla al capturar ("Unable to capture screenshot", 29/11/2026).
+    # Es un fallo pasajero: se reintenta con un navegador nuevo.
+    for attempt in range(1, RENDER_ATTEMPTS + 1):
+        try:
+            _capture(html_path, raw, w, h)
+            break
+        except Exception as e:
+            if attempt == RENDER_ATTEMPTS:
+                raise
+            log.warning("Captura fallida (intento %d/%d): %s", attempt, RENDER_ATTEMPTS, e)
 
     # 8 bits en escala de grises, cuantizado a los 16 niveles del panel.
     img = Image.open(raw).convert("L").point(lambda v: round(v / 17) * 17)
