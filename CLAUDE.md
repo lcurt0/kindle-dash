@@ -7,8 +7,8 @@ El usuario es diseñador de producto; los cambios visuales se cuidan como diseñ
 
 ## Cómo funciona
 
-- **GitHub Actions** (`.github/workflows/render.yml`) corre cada 30 min de 06:00 a
-  23:30 (Madrid), en cada push a `main` y a mano. `build.py` elige la pantalla
+- **GitHub Actions** (`.github/workflows/render.yml`) corre cada 30 min (y 7 / y 37) de 06:07 a
+  23:37 (Madrid), en cada push a `main` y a mano. `build.py` elige la pantalla
   según `config.yaml`, junta datos, renderiza HTML → PNG 1072×1448 en 16 grises
   y publica en GitHub Pages: `https://lcurt0.github.io/kindle-dash/dash.png`.
 - **Kindle** (`kindle/dashboard/`, copiado a `/mnt/us/dashboard`): apaga la
