@@ -65,7 +65,7 @@ jobs:
           # 3 = sin datos de red: no es un error, simplemente no se publica.
           [ $code -eq 0 ] || [ $code -eq 3 ]
 
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: steps.render.outputs.publish == 'true'
         with:
           path: out
